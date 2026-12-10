@@ -52,7 +52,7 @@ w <- c(0.8, 0.8, 0.377350269, 0.8, 0.377350269, 0.377350269) # see ref.
 w <- kdist(w)
 w1 <- c(kdisteuclid(kdist(w), "lingoes"), kdisteuclid(kdist(w), "cailliez"), 
   kdisteuclid(kdist(w), "quasi"))
-#> [1] "Lingoes constant = 0.0532050808642207"
+#> [1] "Lingoes constant = 0.0532050808642208"
 #> [1] "Cailliez constant = 0.20000000044866"
 #> [1] "First ev = 0.32 Last ev = -0.0532050808642208"
 print(w, print = TRUE)
@@ -79,7 +79,7 @@ print(w1, print = TRUE)
 #> size: 4
 #> labels:
 #> [1] "1" "2" "3" "4"
-#> list(c(0.863950323646239, 0.863950323646239, 0.49880195192362, 0.863950323646239, 0.49880195192362, 0.49880195192362)).w: euclidean distance
+#> list(c(0.863950323646239, 0.863950323646239, 0.498801951923621, 0.863950323646239, 0.498801951923621, 0.498801951923621)).w: euclidean distance
 #>   1         2         3         4
 #> 1                                
 #> 2 0.8639503                      
@@ -113,7 +113,7 @@ plot(data.frame(unclass(c(eu1, kdisteuclid(eu1, "lingoes")))), asp = 1)
 title(main = "Lingoes")
 abline(0,1)
 plot(data.frame(unclass(c(eu1, kdisteuclid(eu1, "cailliez")))), asp = 1)
-#> [1] "Cailliez constant = 2132.67849519795"
+#> [1] "Cailliez constant = 2132.67849519794"
 title(main = "Cailliez")
 abline(0,1)
 ```

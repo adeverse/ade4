@@ -84,6 +84,7 @@ Daniel Borcard and Pierre Legendre
 ## Examples
 
 ``` r
+
  # Example 1: 2 variables, n = 100
  n <- 100; p <- 2
  mat <- matrix(rnorm(n*p), n, p)

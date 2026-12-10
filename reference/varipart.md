@@ -111,6 +111,7 @@ Stephane Dray <stephane.dray@univ-lyon1.fr> and Sylvie Clappe
 ## Examples
 
 ``` r
+
 data(mafragh)
 
 # PCA on response table Y

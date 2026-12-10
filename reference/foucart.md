@@ -180,7 +180,7 @@ fou1
 #>  $TC        24   2    factors for Tco             
 #> 
 plot(fou1)
-#> Error in s.label(dfxy = fou1$li, xax = 1, yax = 2, plot = FALSE, storeData = TRUE,     pos = -3, psub = list(text = "Rows (Base)"), xlim = c(-1.86402627934217,     1.65117536933363), ylim = c(-1.70842679418408, 1.80677485449171    ), plabels = list(cex = 1.25)): non convenient selection for dfxy (can not be converted to dataframe)
+#> Error in s.label(dfxy = fou1$li, xax = 1, yax = 2, plot = FALSE, storeData = TRUE,     pos = -3, psub = list(text = "Rows (Base)"), xlim = c(-1.86402627934217,     1.65117536933363), ylim = c(-1.80677485449172, 1.70842679418408    ), plabels = list(cex = 1.25)): non convenient selection for dfxy (can not be converted to dataframe)
 
 data(meaudret)
 l1 <- split(meaudret$spe, meaudret$design$season)

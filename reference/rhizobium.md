@@ -54,6 +54,7 @@ to the description of bacterial diversity. *BMC Evolutionary Biology*,
 ## Examples
 
 ``` r
+
 # The functions used below require the package ape
 data(rhizobium)
 if(requireNamespace("ape", quietly = TRUE)) {

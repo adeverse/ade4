@@ -25,6 +25,7 @@ position of a given site (respectively species) should reflect its
 similarity with others.
 
 ``` r
+
 library(ade4)
 library(adegraphics)
 data(dunedata)
@@ -57,9 +58,9 @@ gradient analysis (Swan1970, Austin1971, Beals1973). Based on the
 principle of weighted averaging, Correspondence Analysis (CA) considers
 unimodal species responses. This method developed by (Benzecri1969) has
 been popularised by Hill1974, Hill1973 in Ecology using the iterative
-algorithm of *reciprocal averaging*. CA uses the $\chi^{2}$ distance in
+algorithm of *reciprocal averaging*. CA uses the $`\chi^2`$ distance in
 a symmetric manner for sites and species. If the study mainly aims to
-characterise the variations of diversity among sites (i.e., $\beta$
+characterise the variations of diversity among sites (i.e., $`\beta`$
 diversity), other types of distance can be envisaged. In this case, the
 analysis focuses on the similarities between sites and Principal
 Coordinate Analysis (PCoA) can be applied to summarise the information
@@ -83,6 +84,7 @@ instance, the frequency distribution of 70 species (from the
 is obtained by:
 
 ``` r
+
 library(ade4)
 data(carniherbi49)
 (tab <- table(carniherbi49$taxo$ord, carniherbi49$tab2$clade))
@@ -100,6 +102,7 @@ categories. It is possible to compute marginal (i.e., by row and column)
 and grand totals:
 
 ``` r
+
 rowSums(tab)
 ```
 
@@ -107,6 +110,7 @@ rowSums(tab)
     ##             24             19              6
 
 ``` r
+
 colSums(tab)
 ```
 
@@ -114,18 +118,20 @@ colSums(tab)
     ##        19        30
 
 ``` r
+
 sum(tab)
 ```
 
     ## [1] 49
 
 The association between the two categorical variables can be evaluated
-by a $\chi^{2}$ test. The statistics of this test measures the deviation
+by a $`\chi^2`$ test. The statistics of this test measures the deviation
 between observed counts and those expected under the hypothesis of
 independence between the two variables. Here, we used a randomisation
 version of the test:
 
 ``` r
+
 chisq.test(tab, simulate.p.value = TRUE)
 ```
 
@@ -136,7 +142,7 @@ chisq.test(tab, simulate.p.value = TRUE)
     ## data:  tab
     ## X-squared = 49, df = NA, p-value = 0.0004998
 
-A sites $\times$ species table is not a contingency table *sensu
+A sites $`\times`$ species table is not a contingency table *sensu
 stricto* as the sampling unit is the site. However, it can be treated as
 a contingency table by considering that individuals have been sampled
 and two categorical variables (namely the species and the site) have
@@ -155,6 +161,7 @@ in each site, the number of fishes for each species and the total number
 of fishes:
 
 ``` r
+
 data(doubs)
 fish <- doubs$fish
 rowSums(fish)
@@ -166,6 +173,7 @@ rowSums(fish)
     ## 63 70 87 89
 
 ``` r
+
 colSums(fish)
 ```
 
@@ -175,6 +183,7 @@ colSums(fish)
     ##   29   21   25   45   26   18   38   63   31   57   27
 
 ``` r
+
 sum(fish)
 ```
 
@@ -189,6 +198,7 @@ scores and loadings are computed (see Section ). All the outputs of this
 function are grouped in a `dudi` object (subclass `coa`).
 
 ``` r
+
 coa1 <- dudi.coa(fish, scannf = FALSE, nf = 2)
 ```
 
@@ -208,6 +218,7 @@ species 2 differ only by their maximum abundance whereas curves for
 species 2 and 3 differ only for the niche position.
 
 ``` r
+
 fgauss <- function(x = 1:20, mu, t, h) h * exp(-(x - mu)^2/(2 * t^2))
 sp1 <- fgauss(mu = 10, t = 5, h = 35)
 sp2 <- fgauss(mu = 10, t = 5, h = 10)
@@ -219,6 +230,7 @@ PCA and CA are applied on this simulated data set and distances among
 species are then computed on data transformed by these two methods.
 
 ``` r
+
 dpca <- dist.dudi(dudi.pca(sim, scale = FALSE, scannf = FALSE), amongrow = FALSE)
 dcoa <- dist.dudi(dudi.coa(sim, scannf = FALSE), amongrow = FALSE)
 g1 <- s1d.curves(sim, p1d.hori = FALSE, paxes.draw = TRUE, 
@@ -253,6 +265,7 @@ The same rationale holds for sites. We consider 3 sites of the simulated
 data set:
 
 ``` r
+
 sim3 <- sim[c(1, 10, 20), ]
 rownames(sim3) <- c(1, 10, 20)
 ```
@@ -261,6 +274,7 @@ When PCA is applied, absolute abundances are considered and site 1 is
 thus more similar to site 20 than to site 10:
 
 ``` r
+
 dist.dudi(dudi.pca(sim3, scale = FALSE, scannf = FALSE))
 ```
 
@@ -272,6 +286,7 @@ On the other hand, site 1 is much more similar to site 10 than to site
 20 when CA is applied:
 
 ``` r
+
 dist.dudi(dudi.coa(sim3, scannf = FALSE))
 ```
 
@@ -285,6 +300,7 @@ compositions and the high proportion of species 1 in sites 1 and 10
 between these two sites:
 
 ``` r
+
 prop.table(sim3, 1)
 ```
 
@@ -296,7 +312,7 @@ prop.table(sim3, 1)
 These differences between PCA and CA are due to different
 parametrisation for data transformation (`$tab`), sites (`$lw`) and
 species weights (`$cw`) which imply different ways to compute distances
-among sites: CA uses the $\chi^{2}$ distance whereas PCA is based on
+among sites: CA uses the $`\chi^2`$ distance whereas PCA is based on
 Euclidean distance.
 
 Lastly, note that CA is a symmetric method, while PCA is intrinsically
@@ -313,6 +329,7 @@ Figure 3 shows the first two axes factor maps of CA applied on the
 positions are drawn with the `s.label` function.
 
 ``` r
+
 sl1 <- s.label(coa1$co, plabels.optim = TRUE, ppoints.cex = 0.5, plot = FALSE)
 sl2 <- s.label(coa1$li, plabels.optim = TRUE, ppoints.cex = 0.5, plot = FALSE)
 ADEgS(list(sl1, sl2))
@@ -350,6 +367,7 @@ And indeed, looking at the raw fish counts (Figure 4) shows that the
 effect of this pollution on fish numbers is obvious.
 
 ``` r
+
 table.value(fish, ppoints.cex = 0.5)
 ```
 
@@ -382,6 +400,7 @@ representation. By default, (`method = 1`) corresponds to a compromise
 between these two representations (`$li` and `$co`).
 
 ``` r
+
 sc1 <- scatter(coa1, method = 3, posieig = "none", plot = FALSE)
 sv1 <- s.value(coa1$l1, fish[, 5], col = 1:2, plegend.drawKey = FALSE, 
     symbol = "circle", centerpar = TRUE, plot = FALSE)
@@ -420,6 +439,7 @@ removed, which means that a covariance matrix PCA (also called “centred
 PCA”) should be preferred to a correlation matrix PCA.
 
 ``` r
+
 cpca <- dudi.pca(fish, scale = FALSE, scannf = FALSE, nf = 2)
 sl1 <- s.label(cpca$co, plabels.optim = TRUE, plot = FALSE)
 sl2 <- s.label(cpca$li, plabels.optim = TRUE, plot = FALSE)
@@ -442,6 +462,7 @@ simply a very low number of fishes, or even the absence of any fish in
 site `8` (see Figure 7).
 
 ``` r
+
 plot(rowSums(doubs$fish), xlab = "Sites", ylab = "Fish number")
 ```
 
@@ -454,8 +475,8 @@ set.
 
 The choice of centring and standardisation in PCA is very important, and
 the corresponding analyses can give very different results. Restricting
-the choice to the usual dichotomy “same units $\Rightarrow$ covariance
-matrix PCA” and “different units $\Rightarrow$ correlation matrix PCA”
+the choice to the usual dichotomy “same units $`\Rightarrow`$ covariance
+matrix PCA” and “different units $`\Rightarrow`$ correlation matrix PCA”
 can be inadequate. There are other types of centring and
 standardisation: non-centred PCA, de-centred PCA, block-standardised
 PCA, etc., that can prove very useful.
@@ -465,6 +486,7 @@ Figures 8 and 9 show the differences between a correlation matrix PCA
 Doubs fish counts table.
 
 ``` r
+
 pca <- dudi.pca(fish, scannf = FALSE, nf = 2)
 sc1 <- s.corcircle(pca$co, plot = FALSE)
 sl1 <- s.label(pca$li, plabels.optim = TRUE, plot = FALSE)
@@ -477,6 +499,7 @@ Fig.8 - Normed PCA of Doubs fish data table. Left: fish species
 correlation circle, right: sites factor map.
 
 ``` r
+
 ncpca <- dudi.pca(fish, scale = FALSE, center = FALSE, scannf = FALSE)
 sl1 <- s.label(ncpca$co, plabels.optim = TRUE, plot = FALSE)
 sl2 <- s.label(ncpca$li, plabels.optim = TRUE, plot = FALSE)
@@ -506,8 +529,8 @@ average composition of the study area.
 
 This example illustrates the fact that the choice of a data analysis
 method should not be based only on the type of data. The usual shortcuts
-“quantitative variables $\Rightarrow$ PCA” and “count tables
-$\Rightarrow$ CA” may lead to very bad results. PCA and CA are very
+“quantitative variables $`\Rightarrow`$ PCA” and “count tables
+$`\Rightarrow`$ CA” may lead to very bad results. PCA and CA are very
 different methods that should be used with caution. The choice must be
 based on the adequacy of the mathematical properties of the method with
 the aims of the study.
@@ -515,7 +538,7 @@ the aims of the study.
 ## Principal Coordinate Analysis (PCoA)
 
 Different multivariate methods induce different ways to compute
-distances among sites (Euclidean distance for PCA, $\chi^{2}$ distance
+distances among sites (Euclidean distance for PCA, $`\chi^2`$ distance
 for CA. Many distance measures have been defined in particular
 situations (genetic data, presence-abscence, etc.), with special
 properties well adapted to these situations. See Chapter 7 of
@@ -534,7 +557,7 @@ only one viewpoint (cloud) of the duality diagram theory is considered.
 
 Principal Coordinate Analysis can be useful in two different situations:
 
-- when the rectangular (individuals $\times$ variables) data table is
+- when the rectangular (individuals $`\times`$ variables) data table is
   not available for some reason, for example when the experimental
   design implies a direct measure of distances instead of measuring
   parameters on sampling units,
@@ -576,12 +599,13 @@ considered positive if it is larger than `-tol * lambda1` where
 
 We used PCoA on the `doubs$fish` data set. The first step consists in
 computing a distance matrix between the rows of the data frame (sites).
-The `dist.binary` function computes the Jaccard index ($s$) between
+The `dist.binary` function computes the Jaccard index ($`s`$) between
 sites after presence/absence transformation. The distances are then
-computed as $\sqrt{1 - s}$. The `dudi.pco` function is then used to
+computed as $`\sqrt{1-s}`$. The `dudi.pco` function is then used to
 perform the PCoA:
 
 ``` r
+
 dfishJ <- dist.binary(fish, method = 1)
 (pcoJ <- dudi.pco(dfishJ, scannf = FALSE))
 ```
@@ -612,6 +636,7 @@ tranformations, like **vegan** (`vegdist` and `decostand` functions),
 and **labdsv** (`dsvdis` function).
 
 ``` r
+
 s.label(pcoJ$li, plabels.optim = TRUE)
 ```
 

@@ -35,12 +35,12 @@ data(aravo)
 
 The environmental variables are:
 
-|                                                                                      |                                                                          |                                                                                                                     |
-|--------------------------------------------------------------------------------------|--------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| Aspect                                                                               | Relative south aspect (opposite of the sine of aspect with flat coded 0) | Slope                                                                                                               |
-| Slope inclination (degrees)                                                          | Form                                                                     | Microtopographic landform index: 1 (convexity); 2 (convex slope); 3 (right slope); 4 (concave slope); 5 (concavity) |
-| Snow                                                                                 | Mean snowmelt date (Julian day) averaged over 1997-1999                  | PhysD                                                                                                               |
-| Physical disturbance, i.e., percentage of unvegetated soil due to physical processes | ZoogD                                                                    | Zoogenic disturbance, i.e., quantity of unvegetated soil due to marmot activity: no; some; high                     |
+|  |  |  |
+|----|----|----|
+| Aspect | Relative south aspect (opposite of the sine of aspect with flat coded 0) | Slope |
+| Slope inclination (degrees) | Form | Microtopographic landform index: 1 (convexity); 2 (convex slope); 3 (right slope); 4 (concave slope); 5 (concavity) |
+| Snow | Mean snowmelt date (Julian day) averaged over 1997-1999 | PhysD |
+| Physical disturbance, i.e., percentage of unvegetated soil due to physical processes | ZoogD | Zoogenic disturbance, i.e., quantity of unvegetated soil due to marmot activity: no; some; high |
 
 The species traits for the plants are:
 

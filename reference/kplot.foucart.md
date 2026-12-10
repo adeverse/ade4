@@ -63,5 +63,5 @@ if(adegraphicsLoaded()) {
 } else {
   kplot(fou1, clab.c = 2, clab.r = 0, csub = 3)
 }
-#> Error in s.label(dfxy = fou1$Tli, facets = fou1$TL[, 1], xax = 1, yax = 2,     plot = FALSE, storeData = TRUE, pos = -3, plabels = list(        cex = 1), xlim = c(-1.86402627934217, 1.65117536933363    ), ylim = c(-1.70842679418408, 1.80677485449171), plabels = list(        cex = 1.25), clab = list(c = 2, r = 0), csub = 3): non convenient selection for dfxy (can not be converted to dataframe)
+#> Error in s.label(dfxy = fou1$Tli, facets = fou1$TL[, 1], xax = 1, yax = 2,     plot = FALSE, storeData = TRUE, pos = -3, plabels = list(        cex = 1), xlim = c(-1.86402627934217, 1.65117536933363    ), ylim = c(-1.80677485449172, 1.70842679418408), plabels = list(        cex = 1.25), clab = list(c = 2, r = 0), csub = 3): non convenient selection for dfxy (can not be converted to dataframe)
 ```

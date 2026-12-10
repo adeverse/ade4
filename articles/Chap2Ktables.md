@@ -45,12 +45,12 @@ coupling methods: COIA (Coinertia Analysis), CCA (Canonical
 Correspondence Analysis), RDA (Redundancy Analysis) and CANCOR
 (Canonical Correlations Analysis). Taking into account **groups of
 rows**: BCA (Between-Class Analysis), WCA (Within-Class Analysis) and
-LDA (Linear Discriminant Analysis). **$K$-table** methods: PTA (Partial
-Triadic Analysis), STATIS (Structuration des Tableaux A Trois Indices de
-la Statistique), MCOA (Multiple Coinertia Analysis) and MFA (Multiple
-Factor Analysis). Analysis of a series of pairs of ecological tables:
-**BGCOIA** (Between-Group Coinertia Analysis), **STATICO** (STATIS and
-Coinertia) and **COSTATIS** (Coinertia and STATIS).
+LDA (Linear Discriminant Analysis). **$`K`$-table** methods: PTA
+(Partial Triadic Analysis), STATIS (Structuration des Tableaux A Trois
+Indices de la Statistique), MCOA (Multiple Coinertia Analysis) and MFA
+(Multiple Factor Analysis). Analysis of a series of pairs of ecological
+tables: **BGCOIA** (Between-Group Coinertia Analysis), **STATICO**
+(STATIS and Coinertia) and **COSTATIS** (Coinertia and STATIS).
 
 A real-size example of application to the Ecology of aquatic Heteroptera
 in the Medjerda watershed (Tunisia) can be found in Slimani 2017. In
@@ -88,6 +88,7 @@ theoretical framework (Coinertia Analysis of two Between-Class
 Analyses):
 
 ``` r
+
 data(meau)
 pca.env <- dudi.pca(meau$env, scannf = FALSE, nf = 4)
 pca.spe <- dudi.pca(meau$spe, scale = FALSE, scannf = FALSE, nf = 4)   
@@ -101,11 +102,12 @@ names(bgcoia1)
     #> [11] "lX"   "mX"   "lY"   "mY"   "aX"   "aY"   "call" "RV"
 
 In that case, supplementary informations are missing such as projections
-of individuals and variables from initial tables $X$ and $Y$. The
+of individuals and variables from initial tables $`X`$ and $`Y`$. The
 following code shows how computations can be performed in the second
 theoretical framework (Between-Class Analysis of a Coinertia Analysis):
 
 ``` r
+
 coi <- coinertia(pca.env, pca.spe, scannf = FALSE, nf = 3)
 bgcoia2  <- bca(coi, meau$design$site, scannf = FALSE)
 names(bgcoia2)
@@ -131,6 +133,7 @@ for the species on the Ephemeroptera map and on the sites map (blue
 labels). See Thioulouse 2011 for further interpretations.
 
 ``` r
+
 ar1 <- s.arrow(bgcoia2$l1, plabels.boxes.draw = FALSE, 
     plabels.cex = 1.5, plot = FALSE)
 ar2 <- s.arrow(bgcoia2$c1, plabels.boxes.draw = FALSE, 
@@ -204,6 +207,7 @@ the results of the analysis. The following code shows how computations
 are performed on the `meau` data set.
 
 ``` r
+
 wit.env <- withinpca(meau$env, meau$design$season, scannf = FALSE, scaling = "total")
 pca.spe <- dudi.pca(meau$spe, scale = FALSE, scannf = FALSE)
 wit.spe <- wca(pca.spe, meau$design$season, scannf = FALSE)
@@ -218,6 +222,7 @@ This function produces a `krandtest` object and the next Figure shows
 the result of the plot function on this object.
 
 ``` r
+
 plot(statico.krandtest(kta.env, kta.spe))
 ```
 
@@ -232,6 +237,7 @@ the STATICO method: Interstructure and Compromise. It is simply obtained
 with the generic `plot` function.
 
 ``` r
+
 plot(statico.envspe)
 ```
 
@@ -264,6 +270,7 @@ supplementary elements in the Compromise analysis (`statico.envspe$Tli`
 and `statico.envspe$Tco`).
 
 ``` r
+
 sa1 <- s.arrow(statico.envspe$Tli, facets = statico.envspe$TL[, 1], 
     labels = statico.envspe$TL[, 2], psub.cex = 1.5, 
     plabels.col = "red", plabels.boxes.draw = TRUE, plot = FALSE)
@@ -304,6 +311,7 @@ species react to pollution increase (maximum reached in autumn) or
 decrease (minimum in spring).
 
 ``` r
+
 st1 <- s.traject(statico.envspe$supIX, facets = statico.envspe$supTI[, 1],
     plabels.cex = 0, psub.cex = 0, plot = FALSE)
 sla1 <- s.label(statico.envspe$supIX, facets = statico.envspe$supTI[, 1],
@@ -386,6 +394,7 @@ The call to the `costatis` function just passes the two *K*-tables,
 using the same syntax as the `statico` function:
 
 ``` r
+
 costatis.envspe <- costatis(kta.env, kta.spe, scannf = FALSE)
 ```
 
@@ -397,6 +406,7 @@ this permutation test (function `costatis.randtest`) gave a *p*-value of
 0.005.
 
 ``` r
+
 sa1 <- s.arrow(costatis.envspe$c1 * 4, xlim = c(-3, 2), ylim = c(-2, 3), 
     plot = FALSE)
 sc1 <- s.class(costatis.envspe$supIX, meau$design$site, ellipseSize = 0, 
@@ -472,8 +482,8 @@ BGCOIA is a Between-Group Coinertia Analysis. It is therefore simply
 computed by doing a Coinertia Analysis on the two tables of group means,
 considering each table as a group (Franquet 1995).
 
-In STATICO, we first use Coinertia Analysis $K$ times to compute the
-sequence of $K$ cross-covariance tables, and then Partial Triadic
+In STATICO, we first use Coinertia Analysis $`K`$ times to compute the
+sequence of $`K`$ cross-covariance tables, and then Partial Triadic
 Analysis to analyse this new *K*-table. Symmetrically in COSTATIS, we
 first use two Partial Triadic Analyses to compute the Compromises of the
 two *K*-tables, and then Coinertia Analysis to analyse the relationships
@@ -488,7 +498,7 @@ by crossing the two tables of a pair at each date. COSTATIS is a
 Coinertia Analysis of the Compromises computed by the Partial Triadic
 Analysis of the two *K*-tables. In BGCOIA, the mean of the variables in
 each table is computed and arranged in two new tables. A Coinertia
-Analysis is then done on this couple of new tables. In STATICO, $K$
+Analysis is then done on this couple of new tables. In STATICO, $`K`$
 cross-covariance tables are computed from the two *K*-tables, resulting
 in a new *K*-table. A Partial Triadic Analysis is then done on this new
 *K*-table. In COSTATIS, two Partial Triadic Analyses are used to compute

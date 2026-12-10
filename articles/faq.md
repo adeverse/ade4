@@ -15,6 +15,7 @@ your R session.
 To install the development version from github:
 
 ``` r
+
 remotes::install_github("adeverse/ade4")
 ```
 
@@ -23,6 +24,7 @@ remotes::install_github("adeverse/ade4")
 In your R session, type:
 
 ``` r
+
 packageDescription("ade4", field="Version")
 ```
 
@@ -43,6 +45,7 @@ sure to use `adegraphics` functions, `adegraphics` should be loaded
 **after** `ade4`:
 
 ``` r
+
 library(ade4)
 library(adegraphics)
 ```
@@ -51,6 +54,7 @@ An alternative it to explicitly specify the package in the call using
 the `::` operator:
 
 ``` r
+
 adegraphics::s.label()
 ```
 

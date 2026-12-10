@@ -39,6 +39,7 @@ environmental table is treated by a standardised PCA. Two axes are kept
 for each analysis.
 
 ``` r
+
 library(ade4)
 library(adegraphics)
 data(doubs)
@@ -50,6 +51,7 @@ To interpret the outputs of the species ordination, correlations between
 the axes kept in the two analyses can be computed:
 
 ``` r
+
 cor(pca.env$li, pca.fish$li)
 ```
 
@@ -64,6 +66,7 @@ interpretation, correlations can be computed between original
 environmental variables and species ordination scores:
 
 ``` r
+
 cor(doubs$env, pca.fish$li)
 ```
 
@@ -90,6 +93,7 @@ the factorial map of the fish ordination. This projection step can be
 performed by the `supcol` function.
 
 ``` r
+
 supcol.env <- supcol(pca.fish, pca.env$tab)
 head(supcol.env$cosup)
 ```
@@ -105,6 +109,7 @@ head(supcol.env$cosup)
 These correlations can also be depicted on a correlation circle.
 
 ``` r
+
 s.corcircle(supcol.env$cosup)
 ```
 
@@ -160,6 +165,7 @@ the `coinertia` function can be applied to compute the Coinertia
 Analysis:
 
 ``` r
+
 (coia.doubs <- coinertia(pca.fish, pca.env, scannf=FALSE))
 ```
 
@@ -199,6 +205,7 @@ that two dimensions should be used to interpret the main structures of
 fish-environment relationships.
 
 ``` r
+
 plot(coia.doubs)
 ```
 
@@ -254,6 +261,7 @@ The `summary` function provides several useful results about the
 analysis, especially concerning the criteria maximised:
 
 ``` r
+
 summary(coia.doubs)
 ```
 
@@ -323,6 +331,7 @@ the multivariate case. It varies between 0 (no correlation) and 1
 permutation of the rows of both tables (function `randtest`):
 
 ``` r
+
 randtest(coia.doubs)
 ```
 
@@ -355,6 +364,7 @@ is based on the computation of particular row weights. In this case, CA
 row weights should be introduced in the analysis of the second table:
 
 ``` r
+
 coa.fish <- dudi.coa(doubs$fish, scannf = FALSE, nf = 2)
 pca.env2 <- dudi.pca(doubs$env, row.w = coa.fish$lw,
     scannf = FALSE, nf = 2)
@@ -368,6 +378,7 @@ This is achieved using the `fixed` argument of the `randtest` function,
 thus permuting only the rows of the second table:
 
 ``` r
+
 randtest(coia.doubs2, fixed = 1)
 ```
 
@@ -436,6 +447,7 @@ RDA is performed by applying the `pcaiv` function with the `pca.fish`
 object as first argument:
 
 ``` r
+
 rda.doubs <- pcaiv(pca.fish, doubs$env, scannf = FALSE, nf = 2)
 ```
 
@@ -444,12 +456,14 @@ The object `rda.doubs` inherits from the class `dudi`. In
 replaced by the abundance values predicted by environmental variables:
 
 ``` r
+
 head(rda.doubs$tab[,1])
 ```
 
     #> [1] -0.7110707 -0.9017974 -0.1837108 -0.2878715 -0.3884491 -0.4447357
 
 ``` r
+
 head(predict(lm(pca.fish$tab[,1]~as.matrix(doubs$env))))
 ```
 
@@ -459,6 +473,7 @@ head(predict(lm(pca.fish$tab[,1]~as.matrix(doubs$env))))
 The `plot` function displays the main outputs of the analysis.
 
 ``` r
+
 plot(rda.doubs)
 ```
 
@@ -520,6 +535,7 @@ The `summary` function provides several useful results about the
 analysis, especially concerning the criteria maximised:
 
 ``` r
+
 summary(rda.doubs)
 ```
 
@@ -563,6 +579,7 @@ this quantity and allows to evaluate its statistical significance by
 randomly permuting the rows of the explanatory table:
 
 ``` r
+
 randtest(rda.doubs)
 ```
 
@@ -585,6 +602,7 @@ variances and their cumulative sum are reported in the `iner` and
 `inercum` columns respectively.
 
 ``` r
+
 ## iner
 pca.fish$eig[1]
 ```
@@ -592,6 +610,7 @@ pca.fish$eig[1]
     #> [1] 42.74627
 
 ``` r
+
 sum(pca.fish$li[, 1]^2 * pca.fish$lw)
 ```
 
@@ -603,6 +622,7 @@ variables. Hence, each eigenvalue corresponds to the product of a
 variance (`inerC`) by a coefficient of determination (`R2`).
 
 ``` r
+
 ## lambda
 rda.doubs$eig[1]
 ```
@@ -610,12 +630,14 @@ rda.doubs$eig[1]
     #> [1] 38.41774
 
 ``` r
+
 sum(rda.doubs$li[, 1]^2 * rda.doubs$lw)
 ```
 
     #> [1] 38.41774
 
 ``` r
+
 ## inerC
 sum(rda.doubs$ls[, 1]^2 * rda.doubs$lw)
 ```
@@ -623,6 +645,7 @@ sum(rda.doubs$ls[, 1]^2 * rda.doubs$lw)
     #> [1] 42.59456
 
 ``` r
+
 ## R2
 summary(lm(rda.doubs$ls[, 1] ~ as.matrix(doubs$env)))$r.squared
 ```
@@ -630,6 +653,7 @@ summary(lm(rda.doubs$ls[, 1] ~ as.matrix(doubs$env)))$r.squared
     #> [1] 0.90194
 
 ``` r
+
 summary(lm(rda.doubs$ls[, 1] ~ rda.doubs$li[, 1]))$r.squared
 ```
 
@@ -644,6 +668,7 @@ environmental constraint by computing the ratio (`ratio`) between the
 variance obtained in RDA and the maximal value obtained in PCA.
 
 ``` r
+
 ## ratio
 sum(rda.doubs$ls[, 1]^2 * rda.doubs$lw) / pca.fish$eig[1]
 ```
@@ -669,6 +694,7 @@ aspect in this chapter. As RDA, CCA is simply performed using the
 `pcaiv` function:
 
 ``` r
+
 cca.doubs <- pcaiv(coa.fish, doubs$env, scannf = FALSE, nf = 2)
 ```
 
@@ -679,6 +705,7 @@ two-table methods, the `plot` function displays the main outputs of the
 analysis.
 
 ``` r
+
 plot(cca.doubs)
 ```
 
@@ -689,6 +716,7 @@ variables (`cca.doubs$fa`) that are used to compute a site score
 (`cca.doubs$l1`).
 
 ``` r
+
 cca.coef <- s.arrow(cca.doubs$fa, plot = FALSE)
 cca.site <- s.label(cca.doubs$l1, plot = FALSE)
 ADEgS(list(cca.site,cca.coef), positions=matrix(c(0,0.6,0.4,1,0.3,0,1,0.7), byrow=TRUE,nrow=2))
@@ -704,6 +732,7 @@ Then, species score can be computed by weighted averaging. For instance,
 the brown trout (`Satr`) is present in the following sites:
 
 ``` r
+
 t(doubs$fish[doubs$fish[, 2] > 0, 2, drop = FALSE])
 ```
 
@@ -714,6 +743,7 @@ Its position on the first two CCA axes can be computed using the
 `weighted.mean` function:
 
 ``` r
+
 apply(cca.doubs$l1, 2, weighted.mean, w = doubs$fish[, 2])
 ```
 
@@ -726,6 +756,7 @@ weighted averaging and segments link the species to the sites where it
 is present.
 
 ``` r
+
 cca.Satr <- s.distri(cca.doubs$l1, doubs$fish[, 2, drop = FALSE], 
   ellipseSize=0, plines.lty = 2, plabels.cex = 2, plot = FALSE)
 superpose(cca.Satr,cca.site, plot = TRUE)
@@ -742,6 +773,7 @@ The `getstats` function returns the different statistics computed to
 produce the plot. Here, we obtain:
 
 ``` r
+
 getstats(cca.Satr)
 ```
 
@@ -753,6 +785,7 @@ Species scores are directly computed when the `cca.doubs` object is
 created and stored in `cca.doubs$co`:
 
 ``` r
+
 cca.doubs$co[2,]
 ```
 
@@ -764,6 +797,7 @@ simultaneously the site (`$l1`) and the species scores (`$co`) on the
 same plot.
 
 ``` r
+
 cca.species <- s.label(cca.doubs$co, plot = FALSE)
 superpose(update(cca.site, plabels.cex = 0, plot=FALSE), cca.species, plot = TRUE)
 ```
@@ -787,7 +821,7 @@ summarised in the following Table in the case of Canonical
 Correspondence Analysis. The same equivalences exist in the case of
 Redundancy Analysis but some discrepancies are observed because
 **vegan** uses unbiased estimates for the variance (i.e., divided by
-$n - 1$) while **ade4** divides by $n$ to preserve some properties in
+$`n-1`$) while **ade4** divides by $`n`$ to preserve some properties in
 the geometric viewpoint.
 
 | Objects                                  |  ade4  |     vegan     |
@@ -818,6 +852,7 @@ non-null cell of the `doubs$fish` table is associated to a given
 species, a given site and is characterised by a number of individuals:
 
 ``` r
+
 idx <- which(doubs$fish>0, arr.ind = TRUE)
 nind <- doubs$fish[doubs$fish>0]
 ```
@@ -828,6 +863,7 @@ an individual. A vector with the species names is also created to
 indicate the species identity of each individual:
 
 ``` r
+
 env.ind <- doubs$env[rep(idx[, 1], nind), ]
 species.ind <- names(doubs$fish)[rep(idx[, 2], nind)]
 sum(doubs$fish)
@@ -836,12 +872,14 @@ sum(doubs$fish)
     #> [1] 1004
 
 ``` r
+
 nrow(env.ind)
 ```
 
     #> [1] 1004
 
 ``` r
+
 length(species.ind)
 ```
 
@@ -852,6 +890,7 @@ of the analysis is to find a linear combination of environmental
 variables that maximises the separation of species identities.
 
 ``` r
+
 pca.ind <- dudi.pca(env.ind, scannf = FALSE, nf = 2)
 dis.ind <- discrimin(pca.ind, factor(species.ind), scannf = FALSE, nf = 2)
 ```
@@ -859,6 +898,7 @@ dis.ind <- discrimin(pca.ind, factor(species.ind), scannf = FALSE, nf = 2)
 This Discriminant Analysis is equivalent to CCA:
 
 ``` r
+
 dis.ind$eig
 ```
 
@@ -866,6 +906,7 @@ dis.ind$eig
     #>  [7] 0.009866962 0.005425199 0.003533575 0.002165512 0.001611664
 
 ``` r
+
 cca.doubs$eig
 ```
 
@@ -884,6 +925,7 @@ cases of (orthogonal) analysis on instrumental variables where only one
 explanatory categorical variable is considered:
 
 ``` r
+
 data(meau)
 envpca <- dudi.pca(meau$env, scannf = FALSE, nf = 3)
 class(meau$design$season)
@@ -900,6 +942,7 @@ The `bca` function is equivalent to the `pcaiv` when only one
 categorical variable is used as explanatory:
 
 ``` r
+
 envbca <- bca(envpca, meau$design$season, scannf = FALSE)
 envpcaiv <- pcaiv(envpca, data.frame(meau$design$season), scannf = FALSE)
 envbca$eig
@@ -908,6 +951,7 @@ envbca$eig
     #> [1] 1.5551200 1.0389730 0.5917648
 
 ``` r
+
 envpcaiv$eig
 ```
 
@@ -916,6 +960,7 @@ envpcaiv$eig
 We have the same link between `wca` and `pcaivortho`:
 
 ``` r
+
 envwca <- wca(envpca, meau$design$season, scannf = FALSE)
 envpcaivortho <- pcaivortho(envpca, data.frame(meau$design$season), scannf = FALSE)
 envwca$eig
@@ -925,6 +970,7 @@ envwca$eig
     #>  [7] 0.03148325 0.02241936 0.01248411 0.00963672
 
 ``` r
+
 envpcaivortho$eig
 ```
 
@@ -935,6 +981,7 @@ These outputs are also equivalent to the results obtained with the `rda`
 function of the **vegan** package:
 
 ``` r
+
 library(vegan)
 n <- nrow(envpca$tab)
 eigenvals(rda(envpca$tab ~ meau$design$season), "constrained")[1:3]
@@ -944,12 +991,14 @@ eigenvals(rda(envpca$tab ~ meau$design$season), "constrained")[1:3]
     #> 1.6227340 1.0841458 0.6174937
 
 ``` r
+
 envpcaiv$eig[1:3] * n/(n - 1)
 ```
 
     #> [1] 1.6227340 1.0841458 0.6174937
 
 ``` r
+
 eigenvals(rda(envpca$tab ~ Condition(meau$design$season)), 
     "unconstrained")[1:5]
 ```
@@ -958,6 +1007,7 @@ eigenvals(rda(envpca$tab ~ Condition(meau$design$season)),
     #> 4.8527410 0.9078930 0.5807134 0.4069956 0.2143978
 
 ``` r
+
 envpcaivortho$eig[1:5] * n/(n - 1)
 ```
 

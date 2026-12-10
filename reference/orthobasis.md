@@ -123,6 +123,7 @@ tree, [`orthogram`](https://rdrr.io/pkg/adephylo/man/orthogram.html) and
 ## Examples
 
 ``` r
+
 # a 2D spatial orthobasis
 w <- gridrowcol(8, 8)
 if(adegraphicsLoaded()) {

@@ -57,15 +57,15 @@ Anne-Béatrice Dufour <anne-beatrice.dufour@univ-lyon1.fr>
 data(rpjdl)
 rpjdl.coa <- dudi.coa(rpjdl$fau, scan = FALSE, nf = 4)
 rpjdl.coa$co[1:3, ]
-#>         Comp1      Comp2       Comp3     Comp4
-#> AR  1.3906689 -0.4366455 -0.08999631 0.4036248
-#> CP -0.8298783 -0.2134175 -0.99500547 0.8763367
-#> ST -0.6045373  0.1035953 -0.68205770 0.4254950
+#>         Comp1      Comp2      Comp3     Comp4
+#> AR  1.3906689 -0.4366455 0.08999631 0.4036248
+#> CP -0.8298783 -0.2134175 0.99500547 0.8763367
+#> ST -0.6045373  0.1035953 0.68205770 0.4254950
 supcol(rpjdl.coa, rpjdl$fau[, 1:3])$cosup  #the same
-#>         Comp1      Comp2       Comp3     Comp4
-#> AR  1.3906689 -0.4366455 -0.08999631 0.4036248
-#> CP -0.8298783 -0.2134175 -0.99500547 0.8763367
-#> ST -0.6045373  0.1035953 -0.68205770 0.4254950
+#>         Comp1      Comp2      Comp3     Comp4
+#> AR  1.3906689 -0.4366455 0.08999631 0.4036248
+#> CP -0.8298783 -0.2134175 0.99500547 0.8763367
+#> ST -0.6045373  0.1035953 0.68205770 0.4254950
 
 data(doubs)
 dudi1 <- dudi.pca(doubs$fish, scal = FALSE, scan = FALSE)

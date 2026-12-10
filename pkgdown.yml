@@ -1,5 +1,5 @@
-pandoc: 3.1.11
-pkgdown: 2.2.0
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   articles/book: book.html
@@ -14,4 +14,4 @@ articles:
   articles/install: install.html
   articles/papers: papers.html
   articles/related: related.html
-last_built: 2026-03-21T10:40Z
+last_built: 2026-12-10T14:32Z

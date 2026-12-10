@@ -37,6 +37,7 @@ named `bca` (formerly `between`) and `wca` (formerly `within`) and
 several methods are provided:
 
 ``` r
+
 library(ade4)
 library(adegraphics)
 methods(bca)
@@ -46,6 +47,7 @@ methods(bca)
     #> see '?methods' for accessing help and source code
 
 ``` r
+
 methods(wca)
 ```
 
@@ -90,6 +92,7 @@ upstream the Méaudret and Bourne confluence.
 The `meau$env` data frame therefore has 24 rows and 10 columns:
 
 ``` r
+
 library(ade4)
 library(adegraphics)
 data(meau)
@@ -104,6 +107,7 @@ temperature, flow, pH, conductivity, oxygen, biological oxygen demand
 (BDO5), oxydability, ammonium, nitrates, and phosphorus.
 
 ``` r
+
 names(env)
 ```
 
@@ -114,6 +118,7 @@ The 24 rows correspond to the six sites, sampled four times (`sp` =
 spring, `su` = summer, `au` = autumn, and `wi` = winter):
 
 ``` r
+
 row.names(env)
 ```
 
@@ -125,6 +130,7 @@ The `meau` data set also contains the description of the sampling design
 coded as two categorical variables (`factor`):
 
 ``` r
+
 (seasons <- meau$design$season)
 ```
 
@@ -134,6 +140,7 @@ coded as two categorical variables (`factor`):
     #> Levels: spring summer autumn winter
 
 ``` r
+
 (sites <- meau$design$site)
 ```
 
@@ -147,6 +154,7 @@ components). We first apply a normed PCA on the environmental data
 table.
 
 ``` r
+
 (envpca <- dudi.pca(env, scannf = FALSE, nf = 3))
 ```
 
@@ -180,6 +188,7 @@ factor map is not easy, as many labels are superimposed, and spatial and
 temporal structures are mixed.
 
 ``` r
+
 g1 <- s.corcircle(envpca$co, plot = FALSE)
 g2 <- s.label(envpca$li, plot = FALSE)
 ADEgS(list(g1, g2))
@@ -199,6 +208,7 @@ on the Bourne river) is on the left of site 1, denoting even lower
 levels of chemical pollution.
 
 ``` r
+
 s.class(envpca$li, meau$design$site, xlim = c(-4, 8), ylim = c(-2, 4), col = TRUE)
 ```
 
@@ -211,6 +221,7 @@ grouped for each season, but the temporal structure is less easy to
 interpret than the succession of the six sites along the stream.
 
 ``` r
+
 s.class(envpca$li, meau$design$season, xlim = c(-4, 8), ylim = c(-2, 4), col = TRUE)
 ```
 
@@ -273,6 +284,7 @@ mean of the standardised temperature in site 1 during the four seasons
 is equal to -0.1834:
 
 ``` r
+
 betsite <- bca(envpca, sites, scannf = FALSE)
 dim(betsite$tab)
 ```
@@ -280,6 +292,7 @@ dim(betsite$tab)
     #> [1]  6 10
 
 ``` r
+
 betsite$tab[1:3, 1:5]
 ```
 
@@ -293,12 +306,14 @@ betsite$tab[1:3, 1:5]
     #> S3 -0.06673426
 
 ``` r
+
 mean(envpca$tab$Temp[sites == "S1"])
 ```
 
     #> [1] -0.183449
 
 ``` r
+
 betsite
 ```
 
@@ -335,6 +350,7 @@ Each star and ellipse is labeled with the site name (`S1` to `S6`),
 located at the gravity center of the star (center of the ellipse).
 
 ``` r
+
 plot(betsite, row.pellipses.col = adegpar()$ppalette$quali(6))
 ```
 
@@ -385,6 +401,7 @@ obtained by displaying the `rtbetsite` object. By default, 999
 permutations are performed.
 
 ``` r
+
 (rtbetsite <- randtest(betsite))
 ```
 
@@ -411,6 +428,7 @@ unpermuted table (0.4413) is plotted on the graph with a vertical bar
 and a black diamond sign.
 
 ``` r
+
 plot(rtbetsite)
 ```
 
@@ -440,6 +458,7 @@ function, and we can check the dimension of the `betseason$tab` data
 frame:
 
 ``` r
+
 betseason <- bca(envpca, seasons, scannf = FALSE)
 dim(betseason$tab)
 ```
@@ -447,6 +466,7 @@ dim(betseason$tab)
     #> [1]  4 10
 
 ``` r
+
 plot(betseason, row.pellipses.col = adegpar()$ppalette$quali(4))
 ```
 
@@ -496,10 +516,12 @@ environmental data table and the site means, and performs the analysis
 on these residuals:
 
 ``` r
+
 witsite <- wca(envpca, sites, scannf = FALSE)
 ```
 
 ``` r
+
 g1 <- s.corcircle(witsite$co, plot = FALSE)
 g2 <- s.class(witsite$li, sites, col = TRUE, plot = FALSE)
 ADEgS(list(g1, g2))
@@ -511,6 +533,7 @@ Plot of the `witsite` analysis. Left: correlation circle of parameter
 scores, right: row coordinates (grouped by sites).
 
 ``` r
+
 s.class(witsite$li, seasons, col = TRUE)
 ```
 
@@ -535,12 +558,14 @@ Note that the information contained in the original PCA (`envpca`) is
 fully decomposed by the Between- and Within-Class Analyses:
 
 ``` r
+
 sum(envpca$eig)
 ```
 
     #> [1] 10
 
 ``` r
+
 sum(betsite$eig) + sum(witsite$eig)
 ```
 
@@ -549,30 +574,35 @@ sum(betsite$eig) + sum(witsite$eig)
 And the ratios provided by the analysis are simply obtained by:
 
 ``` r
+
 sum(betsite$eig) / sum(envpca$eig)
 ```
 
     #> [1] 0.4412974
 
 ``` r
+
 sum(witsite$eig) / sum(envpca$eig)
 ```
 
     #> [1] 0.5587026
 
 ``` r
+
 betsite$ratio
 ```
 
     #> [1] 0.4412974
 
 ``` r
+
 witsite$ratio
 ```
 
     #> [1] 0.5587026
 
 ``` r
+
 betsite$ratio + witsite$ratio
 ```
 
@@ -600,10 +630,12 @@ Discriminant Analysis is applied to study the seasonal structure of
 physico-chemical parameters:
 
 ``` r
+
 discseason <- discrimin(envpca, seasons, scannf = FALSE)
 ```
 
 ``` r
+
 plot(discseason, row.pellipses.col = adegpar()$ppalette$quali(4))
 ```
 
@@ -643,6 +675,7 @@ obtained by displaying the `rtdiscseason` object. By default, 999
 permutations are performed.
 
 ``` r
+
 (rtdiscseason <- randtest(discseason))
 ```
 
@@ -669,6 +702,7 @@ computed on permuted tables. The observed value for the unpermuted table
 sign.
 
 ``` r
+
 plot(rtdiscseason)
 ```
 

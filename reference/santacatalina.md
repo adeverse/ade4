@@ -40,5 +40,5 @@ if(adegraphicsLoaded()) {
   scatter(coa1, posi = "bottomright")
   par(mfrow = c(1, 1))
 }
-#> Error in s.label(dfxy = coa1$li, xax = 1, yax = 2, plot = FALSE, storeData = TRUE,     pos = -3, plabels = list(cex = 0.75), xlim = c(-1.15837003660113,     1.92781562406518), ylim = c(-1.56393452769017, 1.52225113297615    )): non convenient selection for dfxy (can not be converted to dataframe)
+#> Error in s.label(dfxy = coa1$li, xax = 1, yax = 2, plot = FALSE, storeData = TRUE,     pos = -3, plabels = list(cex = 0.75), xlim = c(-1.92781562406518,     1.15837003660113), ylim = c(-1.56393452769017, 1.52225113297615    )): non convenient selection for dfxy (can not be converted to dataframe)
 ```

@@ -76,6 +76,7 @@ Sébastien Ollier <sebastien.ollier@u-psud.fr>
 ## Examples
 
 ``` r
+
  w <- "((((,,),,(,)),),(,));"
  w.phy <- newick2phylog(w)
  print(w.phy)

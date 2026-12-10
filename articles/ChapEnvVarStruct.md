@@ -38,6 +38,7 @@ the abundances of 27 fish species that were found in the same sites. The
 (two columns, x and y).
 
 ``` r
+
 library(ade4)
 library(adegraphics)
 data(doubs)
@@ -46,6 +47,7 @@ names(doubs)
 ```
 
 ``` r
+
 names(doubs$env)
 #>  [1] "dfs" "alt" "slo" "flo" "pH"  "har" "pho" "nit" "amm" "oxy" "bdo"
 ```
@@ -55,7 +57,7 @@ The eleven variables are:
 1.  `dfs`: distance from the source (km \* 10)
 2.  `alt`: altitude (m)
 3.  `slo`: log(x + 1) where x is the slope (per mil \* 100)
-4.  `flo`: minimum average stream flow (m$^{3}$/s \* 100)
+4.  `flo`: minimum average stream flow (m$`^3`$/s \* 100)
 5.  `pH` (\* 10)
 6.  `har`: total hardness of water (mg/l of Calcium)
 7.  `pho`: phosphates (mg/l \* 100)
@@ -72,6 +74,7 @@ different, we scaled the data to allow a common and meaningful graphical
 representation:
 
 ``` r
+
 env <- doubs$env
 apply(env, 2, range)
 #>       dfs alt   slo  flo pH har pho nit amm oxy bdo
@@ -80,6 +83,7 @@ apply(env, 2, range)
 ```
 
 ``` r
+
 table.value(scale(env), symbol = "circle")
 ```
 
@@ -91,6 +95,7 @@ position of sites, with the site number as label and with the
 `s.traject` to draw lines between sites.
 
 ``` r
+
 xy <- doubs$xy
 sl1 <- s.label(xy, ppoints.cex = 0, plot = FALSE)
 st1 <- s.traject(xy, ppoints.cex = 0, plabels.cex = 0, plot = FALSE)
@@ -111,6 +116,7 @@ negative values, black for positive). Here, we modify the `method`,
 coloured circles.
 
 ``` r
+
 mypal <- colorRampPalette(c("#EDF8FB", "#006D2C"))
 s.value(xy, doubs$env, pgrid.draw = FALSE, porigin.draw = FALSE, plegend.drawKey = FALSE, 
 psub.cex = 2, method = "color", symbol = "circle", ppalette.quanti = mypal, ppoints.cex = 0.5)
@@ -173,6 +179,7 @@ The PCA of the `doubs$env` table is computed with the `dudi.pca`
 function and stored in the `pca1` object:
 
 ``` r
+
 pca1 <- dudi.pca(env, scale = TRUE, scannf=FALSE, nf=3)
 ```
 
@@ -214,6 +221,7 @@ the `testdim` function that can be applied on correlation matrix PCA
 created by the `dudi.pca` function with `scale = TRUE`.
 
 ``` r
+
 testdim(pca1)$nb.cor
 #> [1] 2
 ```
@@ -222,6 +230,7 @@ The next figure shows the barplot of `pca1` eigenvalues. Three principal
 components were kept (although the `testdim` procedure said two).
 
 ``` r
+
 screeplot(pca1, main=" ", xlab=" ")
 ```
 
@@ -232,6 +241,7 @@ sites (right) on the first two principal components are shown in the
 next figure.
 
 ``` r
+
 sc1 <- s.corcircle(pca1$co, plot = FALSE)
 sl1 <- s.label(pca1$li, plabels.optim = TRUE, ppoints.cex = 0.5, plot = FALSE)
 ADEgS(list(sc1, sl1))
@@ -270,6 +280,7 @@ the pollution variables (ammonium, phosphates and BDO) which are higher
 in sites 23 to 26 and lower in sites 27 to 30.
 
 ``` r
+
 s.value(xy, pca1$li[, 1:2], pgrid.draw = FALSE, porigin.draw = FALSE, method = "size",
 symbol = "circle", col = mypal(2), ppoints.cex = 1)
 ```
@@ -300,6 +311,7 @@ is applied to the environmental variables with the `apply` function, and
 the resulting qualitative variables are stored in the `fenv` data frame.
 
 ``` r
+
 fenv <- apply(env, 2, cut, breaks = 4, labels = 1:4)
 fenv <- as.data.frame(fenv, stringsAsFactors = TRUE)
 ```
@@ -314,6 +326,7 @@ the categories. When the relationships between variables are (at least
 approximately) linear, the results of both methods should be comparable.
 
 ``` r
+
 plot(env[, 1] ~ fenv[, 1], ylab = "Quantitative dfs", xlab = "Qualitative dfs")
 ```
 
@@ -326,6 +339,7 @@ function are grouped in a `dudi` object (subclass `acm`). Here, we
 applied MCA on the data frame `fenv`.
 
 ``` r
+
 acm1 <- dudi.acm(fenv, scannf = FALSE)
 screeplot(acm1, main = " ", xlab = " ")
 ```
@@ -337,11 +351,13 @@ analysed table are the variables in PCA but the categories of
 qualitative variables in MCA:
 
 ``` r
+
 ncol(pca1$tab)
 #> [1] 11
 ```
 
 ``` r
+
 ncol(acm1$tab)
 #> [1] 44
 ```
@@ -355,6 +371,7 @@ individuals belonging to the categories so that all variables have the
 same weights (as in PCA):
 
 ``` r
+
 acm1$cw[1:4] == table(fenv$dfs)/nrow(fenv)/ncol(fenv)
 #> 
 #>    1    2    3    4 
@@ -362,6 +379,7 @@ acm1$cw[1:4] == table(fenv$dfs)/nrow(fenv)/ncol(fenv)
 ```
 
 ``` r
+
 as.numeric(by(acm1$cw, rep(1:ncol(fenv), each = 4), sum)) * ncol(fenv)
 #>  [1] 1 1 1 1 1 1 1 1 1 1 1
 ```
@@ -375,6 +393,7 @@ concentration and low ammonium and BDO are opposed to lower-stream sites
 level of pollution.
 
 ``` r
+
 sl1 <- s.label(acm1$co, ppoints.cex = 0.5, plabels.optim = TRUE, plot = FALSE)
 sl2 <- s.label(acm1$li, ppoints.cex = 0.5, plabels.optim = TRUE, plot = FALSE)
 ADEgS(list(sl1, sl2))
@@ -413,6 +432,7 @@ ammonium and BDO are ordered by increasing values along the first MCA
 factor.
 
 ``` r
+
 score(acm1, type = "points", col = TRUE, psub.cex = 1.5)
 ```
 
@@ -432,6 +452,7 @@ correlation ratio value.
 Correlation ratios are stored in `acm1$cr`:
 
 ``` r
+
 acm1$cr
 #>            RS1        RS2
 #> dfs 0.65016681 0.54171843
@@ -461,6 +482,7 @@ previous one, but it is much more easy and detailed, as the categories
 of all the variables are not superimposed.
 
 ``` r
+
 plot(acm1, col = TRUE, psub.cex = 1.5)
 ```
 
@@ -494,9 +516,9 @@ method does not modify the original characteristics of the variables,
 avoiding the arbitrary choices of the two previous strategies. If all
 the variables are quantitative, then the results of HSA are identical to
 those of PCA. If all the variables are qualitative, then the results are
-identical to those of MCA. And if there is a mix of $p$ quantitative
-variables and $q$ qualitative variables, then the analysis is an optimal
-combination of the properties of the two analyses.
+identical to those of MCA. And if there is a mix of $`p`$ quantitative
+variables and $`q`$ qualitative variables, then the analysis is an
+optimal combination of the properties of the two analyses.
 
 The row weights of this analysis are the same as the row weights of the
 PCA of the *p* quantitative variables, and are also equal to the row
@@ -514,6 +536,7 @@ variables are considered as qualitative and the last five as
 quantitative:
 
 ``` r
+
 menv <- cbind(fenv[, 1:6], env[, 7:11])
 ```
 
@@ -524,6 +547,7 @@ quantitative variables appear as simple labels, while qualitative ones
 appear with one label for each category.
 
 ``` r
+
 hs1 <- dudi.hillsmith(menv, scannf = FALSE)
 scatter(hs1, posieig = "bottomleft")
 ```
@@ -538,6 +562,7 @@ can be interpreted as the previous one for quantitative variables and
 for qualitative variables.
 
 ``` r
+
 score(hs1, col = TRUE)
 ```
 
@@ -546,6 +571,7 @@ score(hs1, col = TRUE)
 These values are also stored in `hs1$cr`:
 
 ``` r
+
 hs1$cr
 #>            RS1         RS2
 #> dfs 0.70221662 0.840069215

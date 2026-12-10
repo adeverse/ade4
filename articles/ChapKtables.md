@@ -2,10 +2,10 @@
 
 ## Abstract
 
-This vignette is a short introduction to the $K$-table family of
-methods. We first present some examples of ecological $K$-table, the
+This vignette is a short introduction to the $`K`$-table family of
+methods. We first present some examples of ecological $`K`$-table, the
 structure of the `ktab` object used in the **ade4** package to store a
-$K$-table, and the functions that allow to build and manage them. We
+$`K`$-table, and the functions that allow to build and manage them. We
 briefly present three types of methods: STATIS, Multiple Factor
 Analysis, and Multiple Coinertia Analysis. We explain the differences
 between these three groups of methods, with several examples of use.
@@ -18,20 +18,21 @@ data analysis methods can take into account these groups and model their
 differences (Between-Class Analysis) or remove these differences
 (Within-Class Analysis). Another approach consists in considering that
 the groups correspond to separate tables, with successive tables stacked
-vertically (see Figure, B). This leads to what is called the $K$-table
+vertically (see Figure, B). This leads to what is called the $`K`$-table
 structure.
 
 The set of columns (environmental variables or species) can also be
-split into groups, and this also leads to a $K$-table structure. One can
-imagine that, in this case, tables are stacked horizontally (see Figure,
-A).
+split into groups, and this also leads to a $`K`$-table structure. One
+can imagine that, in this case, tables are stacked horizontally (see
+Figure, A).
 
 ![](KtabData.png)
 
-Structures of data of $K$-table. (A) Several sets of variables measured
-on the same sites. (B) A set of variables measured for different groups
-of sites. (C) An example of a data cube with the measurements of the
-same variables for the same sites repeated at different dates.
+Structures of data of $`K`$-table. (A) Several sets of variables
+measured on the same sites. (B) A set of variables measured for
+different groups of sites. (C) An example of a data cube with the
+measurements of the same variables for the same sites repeated at
+different dates.
 
 The aim of analysing a set of tables instead of just one table is to
 find out what makes these tables different, or conversely, to find
@@ -44,23 +45,25 @@ date (see Figure, C). But the series of tables can also correspond to
 other criteria, like taxonomic groups for species, or geographical
 regions for samples.
 
-## $K$-table management in **ade4**
+## $`K`$-table management in **ade4**
 
-### $K$-table examples
+### $`K`$-table examples
 
-Here are a few examples of $K$-table data sets taken from **ade4** that
-correspond to the different cases presented in the previous Figure. The
-`friday87` data set (Friday 1987) contains one table (`friday87$fau`)
-with 91 macro-invertebrate species sampled in 16 ponds. The 91 species
-are grouped in 10 taxonomic groups: Hemiptera, Odonata, Trichoptera,
-Ephemeroptera, Coleoptera, Diptera, Hydracarina, Malacostraca, Mollusca,
-Oligochaeta. These species data can be considered as a $K$-table with 10
-tables (one for each taxonomic group), each table having 16 rows and a
-number of columns equal to the number of species in each group (11, 7,
-13, 4, 13, 22, 4, 3, 8, 6 respectively). This data set corresponds to
-the case presented in case A of the previous Figure.
+Here are a few examples of $`K`$-table data sets taken from **ade4**
+that correspond to the different cases presented in the previous Figure.
+The `friday87` data set (Friday 1987) contains one table
+(`friday87$fau`) with 91 macro-invertebrate species sampled in 16 ponds.
+The 91 species are grouped in 10 taxonomic groups: Hemiptera, Odonata,
+Trichoptera, Ephemeroptera, Coleoptera, Diptera, Hydracarina,
+Malacostraca, Mollusca, Oligochaeta. These species data can be
+considered as a $`K`$-table with 10 tables (one for each taxonomic
+group), each table having 16 rows and a number of columns equal to the
+number of species in each group (11, 7, 13, 4, 13, 22, 4, 3, 8, 6
+respectively). This data set corresponds to the case presented in case A
+of the previous Figure.
 
 ``` r
+
 data(friday87)
 dim(friday87$fau)
 ```
@@ -68,6 +71,7 @@ dim(friday87$fau)
     #> [1] 16 91
 
 ``` r
+
 friday87$fau.blo
 ```
 
@@ -85,6 +89,7 @@ name of the stream on which each site is located. This data set
 corresponds to the case B presented in the previous Figure.
 
 ``` r
+
 data(jv73)
 names(jv73)
 ```
@@ -92,12 +97,14 @@ names(jv73)
     #> [1] "morpho"  "phychi"  "poi"     "xy"      "contour" "fac.riv" "Spatial"
 
 ``` r
+
 dim(jv73$phychi)
 ```
 
     #> [1] 92 12
 
 ``` r
+
 table(jv73$fac.riv)
 ```
 
@@ -120,6 +127,7 @@ data set corresponds to a data cube as presented in case C of the
 Figure, with vegetation stages instead of dates.
 
 ``` r
+
 data(bf88)
 names(bf88)
 ```
@@ -127,14 +135,15 @@ names(bf88)
     #> [1] "S1" "S2" "S3" "S4" "S5" "S6"
 
 ``` r
+
 dim(bf88$S1)
 ```
 
     #> [1] 79  4
 
-### Building and using a $K$-table
+### Building and using a $`K`$-table
 
-In **ade4**, a $K$-table is stored in an object of class `ktab`. A
+In **ade4**, a $`K`$-table is stored in an object of class `ktab`. A
 `ktab` object is a list of data frames that share the same row names and
 the following seven additional components:
 
@@ -155,17 +164,17 @@ rows:
 
 ![](KtabOrg.png)
 
-Organisation of a $K$-table in **ade4**. All the tables of a `ktab` must
-have the same rows (they must share the same row names and row weights),
-but their columns may be different (A). This is an arbitrary choice and
-it does not mean that only tables with the same individuals and
-different variables can be used. Indeed, tables having the same
+Organisation of a $`K`$-table in **ade4**. All the tables of a `ktab`
+must have the same rows (they must share the same row names and row
+weights), but their columns may be different (A). This is an arbitrary
+choice and it does not mean that only tables with the same individuals
+and different variables can be used. Indeed, tables having the same
 variables but different individuals can be transposed to fit in this
 scheme (B), while tables having the same individuals and different
 variables can be used \`as is’ (C). Of course data cubes with the same
 rows and the same columns (e.g., three-way contingency tables) can also
 fit (D). Note that tables that do not have at least one dimension (rows
-or columns) in common cannot be analysed in the framework of $K$-table
+or columns) in common cannot be analysed in the framework of $`K`$-table
 methods.
 
 There are five functions to build a `ktab`. They differ by the type of
@@ -221,7 +230,7 @@ Several other functions can then be used to manage `ktab` objects:
 - `ktab.util.names`: automatically builds unique row, column and tab
   names
 
-### Separate analyses of a $K$-table
+### Separate analyses of a $`K`$-table
 
 The simplest way to use a `ktab` is to do the separate analysis of each
 table. This can be done automatically for all the tables of a `ktab`
@@ -245,6 +254,7 @@ function can then be used to plot the four separate biplots (see the
 following Figure).
 
 ``` r
+
 data(meaudret)
 env <- by(meaudret$env, meaudret$design$season, scalewt)
 ktam <- ktab.list.df(lapply(env, as.data.frame),
@@ -277,11 +287,11 @@ structure in another figure. Axes can be inverted, or even be completely
 different.
 
 We need a way to have these four figures at the same scale and in the
-same space and this is the objective of $K$-table methods.
+same space and this is the objective of $`K`$-table methods.
 
-## Strategies of $K$-table methods
+## Strategies of $`K`$-table methods
 
-According to the structure of the $K$-table and the type of data,
+According to the structure of the $`K`$-table and the type of data,
 different methods can be used:
 
 - **Partial Triadic Analysis** is restrictred to data cubes where all
@@ -289,14 +299,15 @@ different methods can be used:
 - **Foucart COA** is restrictred to three-ways contingency tables (i.e.,
   data cubes with counts where rows and columns correspond to
   categories)
-- **STATIS on operators** allows to deal with $K$-tables with at least
+- **STATIS on operators** allows to deal with $`K`$-tables with at least
   the same individuals (STATIS on WD) or at least the same variables
   (STATIS on VQ)
-- **Multiple Factor Analysis** is restricted to $K$-tables with at least
-  the same individuals
-- **Multiple Coinertia Analysis** is originally restricted to $K$-tables
-  with at least the same individuals but can be applied on $K$-tables
-  with at least the same variables if they have been firstly transposed.
+- **Multiple Factor Analysis** is restricted to $`K`$-tables with at
+  least the same individuals
+- **Multiple Coinertia Analysis** is originally restricted to
+  $`K`$-tables with at least the same individuals but can be applied on
+  $`K`$-tables with at least the same variables if they have been
+  firstly transposed.
 
 The first two methods are also named “STATIS on tables”. Both “STATIS on
 tables” and “STATIS on operators” methods share many similarities. All
@@ -320,8 +331,8 @@ Coinertia Analysis. The case where the rows (sites or samples) are
 common to all the tables is called STATIS-WD, while the case where the
 columns (variables or species) are in common is called STATIS-VQ.
 
-Then, the Compromise is computed as a combination of the $K$ tables, and
-the Intrastructure projects the elements (rows and columns) of each
+Then, the Compromise is computed as a combination of the $`K`$ tables,
+and the Intrastructure projects the elements (rows and columns) of each
 table onto the analysis of the Compromise. This approach gave rise to
 many generalisations (see for example Abdi 2012).
 
@@ -357,6 +368,7 @@ given to the four tables. The `ktab` is then transposed to have
 variables in columns, and the PTA is computed with the `pta` function:
 
 ``` r
+
 wit1 <- withinpca(meaudret$env, meaudret$design$season, scannf = FALSE, scaling = "partial")
 kta1 <- ktab.within(wit1, colnames = rep(c("S1", "S2", "S3", "S4", "S5"), 4))
 pta1 <- pta(t(kta1), scannf = FALSE)
@@ -385,6 +397,7 @@ shows how the structure of each table (or its principal axes) differs
 from the structures of the others but interpretation is easier.
 
 ``` r
+
 kplot(pta1)
 ```
 
@@ -406,10 +419,11 @@ two axes have the same meaning in all the graphs. In the present case,
 the interpretation is not changed, because the structures are very
 strong and the four separate PCA had already given the same picture. But
 in the case where structures are weaker, or when they are more different
-across tables, using a $K$-table approach could help get a better idea
+across tables, using a $`K`$-table approach could help get a better idea
 of the global structure, and how it is distorted in each table.
 
 ``` r
+
 ar1 <- s.arrow(pta1$Tco * 3, facets = pta1$TC[, 1], psub.cex = 2, 
     labels = pta1$TC[, 2], plot = FALSE)
 tr1 <- s.traject(pta1$Tli, facets = pta1$TL[, 1], plabels.cex = 0, 
@@ -444,6 +458,7 @@ Foucart COA and all the outputs of this function are grouped in a
 The `bf88` data set can be used to illustrate this method:
 
 ``` r
+
 fou1 <- foucart(bf88, scannf = FALSE, nf = 3)
 plot(fou1, psub.cex = 2, col.plabels.col = "red", 
     colB.plabels.col = "red", rowB.plabels.optim = TRUE)
@@ -473,6 +488,7 @@ changes in bird species composition and relative region positions
 changes along the vegetation gradient.
 
 ``` r
+
 kplot(fou1, col.plabels = list(cex = 3, col = "red", 
     label = fou1$TC[, 2]), row.plabels = list(cex = 2, 
     label = fou1$TL[, 2], plabels.boxes.draw = FALSE), 
@@ -493,6 +509,7 @@ corresponds to the bird species composition convergence in forest
 environments.
 
 ``` r
+
 pols <- s.class(fou1$Tco, fou1$TC[, 1], ppolygons.col = gray(5:0/6),
     chullSize = 1, starSize = 0, ellipseSize = 0, plabels.cex = 0,
     plegend.drawKey = FALSE)
@@ -505,7 +522,7 @@ Interpretation of Foucart COA of the `bf88` data set.
 
 ## STATIS on operators
 
-When the tables of a $K$-table have only one dimension in common, the
+When the tables of a $`K`$-table have only one dimension in common, the
 STATIS method uses the Escoufier operators to compare the tables.
 
 Two cases are usually considered: (i) the tables of the series have the
@@ -537,10 +554,11 @@ grouped in 10 taxa, and one table of environmental variables (`mil`)
 make up 11 tables with the same rows (16 ponds). The fauna and the
 environmental data frames are bound together into the `w1` data frame
 with the `cbind.data.frame` function. The species are centred, and the
-environmental variables are standardised. The `kta1` $K$-table is then
+environmental variables are standardised. The `kta1` $`K`$-table is then
 built with the `ktab.data.frame` function:
 
 ``` r
+
 w1 <- cbind.data.frame(scalewt(friday87$fau, scale = FALSE),
     scalewt(friday87$mil))
 kta1 <- ktab.data.frame(w1, c(friday87$fau.blo, 11),
@@ -566,10 +584,11 @@ interesting to notice that this importance is not related to the
 richness of taxonomic groups, but to the strength of their structure.
 
 The STATIS analysis is computed with the `statis` function, and the
-results are displayed according to the three steps of $K$-table
+results are displayed according to the three steps of $`K`$-table
 analyses: Interstructure, Compromise and Intrastructure.
 
 ``` r
+
 statis1 <- statis(kta1, scannf = FALSE)
 ```
 
@@ -589,6 +608,7 @@ taxa. The environmental variables seem to be better related to
 Oligocheta than to Mollusca, Coleoptera, and Hydracarina.
 
 ``` r
+
 bc2 <- plotEig(statis1$RV.eig, yax = 1, nf = 1, pbackground.box = TRUE,
     psub = list(text = "Eigenvalues", cex=2) , plot = FALSE)
 cs2 <- s.corcircle(statis1$RV.coo, pbackground.box = FALSE, plot = FALSE)
@@ -604,6 +624,7 @@ The analysis of the Compromise gives a second eigenvalues barchart with
 two prominent eigenvalues. These values can be found in `statis1$C.eig`.
 
 ``` r
+
 bcC <- plotEig(statis1$C.eig, yax = 2, nf = 2, pbackground.box = TRUE,
     psub = list(text = "Eigenvalues", cex = 2), plot = FALSE)
 slC <- s.label(statis1$C.li, plabels.cex = 1.5, plabels.optim = TRUE,
@@ -642,6 +663,7 @@ with the `s.distri` function and the following code, that builds a new
 environmental variables table).
 
 ``` r
+
 kta2 <- ktab.data.frame(friday87$fau, friday87$fau.blo)
 glc <- list()
 for (j in 1:length(friday87$fau.blo)) {
@@ -682,6 +704,7 @@ species is more abundant (or which environmental variable is higher) in
 each pond.
 
 ``` r
+
 kp1 <- kplot(statis1, plabels.cex = 1.5, psub.cex = 2)
 ```
 
@@ -698,6 +721,7 @@ analysis, and the component projection plot shows the projection of the
 first principal vector of each table on the Compromise factor map.
 
 ``` r
+
 plot(statis1)
 ```
 
@@ -724,6 +748,7 @@ In **ade4**, the `mfa` function is used to compute a MFA. All the
 outputs of this function are grouped in a `mfa` object.
 
 ``` r
+
 afm1 <- mfa(kta1, scannf = FALSE, nf = 2)
 plot(afm1, comp = list(plabels.boxes.draw = FALSE, 
     psub.position = "topright"), pgrid.text.pos = "bottomright")
@@ -751,6 +776,7 @@ Although computations are completely different, it is also very similar
 to the Compromise plot of STATIS.
 
 ``` r
+
 s.label(afm1$li, plabels.optim = TRUE)
 ```
 
@@ -768,6 +794,7 @@ while the second one allows to compare the distribution of species in
 the ponds for each taxon.
 
 ``` r
+
 s.class(afm1$lisup, afm1$TL[, 2], labels = row.names(afm1$tab))
 ```
 
@@ -785,6 +812,7 @@ figure shows that the species composition of ponds can be very
 different, some ponds sheltering particular taxa.
 
 ``` r
+
 kp2 <- kplot(afm1)
 ```
 
@@ -803,29 +831,29 @@ it shows very clearly that some taxa prefer particular ponds.
 
 ## Multiple Coinertia Analysis
 
-One table can be seen as a cloud of variables in ${\mathbb{R}}^{n}$, and
-as a cloud of samples in ${\mathbb{R}}^{p}$. In the same way, $K$ tables
-can be seen as $K$ clouds of variables *in the same space*. This is the
-point of view of MFA.
+One table can be seen as a cloud of variables in $`\mathbb{R}^n`$, and
+as a cloud of samples in $`\mathbb{R}^p`$. In the same way, $`K`$ tables
+can be seen as $`K`$ clouds of variables *in the same space*. This is
+the point of view of MFA.
 
 ![](Fig-KClouds.png)
 
-$K$ tables can be seen as $K$ clouds of variables in the same sample
+$`K`$ tables can be seen as $`K`$ clouds of variables in the same sample
 space (MFA point of view).
 
-$K$ tables also give $K$ inertia operators and $K$ clouds of samples (or
-variables) : this is the STATIS point of view.
+$`K`$ tables also give $`K`$ inertia operators and $`K`$ clouds of
+samples (or variables) : this is the STATIS point of view.
 
-But $K$ tables can also be seen as $K$ clouds of samples , and this is
-the point of view of Multiple Coinertia Analysis.
+But $`K`$ tables can also be seen as $`K`$ clouds of samples , and this
+is the point of view of Multiple Coinertia Analysis.
 
 The successive steps of MCOA can be summed up as follows:
 
-- start from $K$ tables with the same rows;
-- $K$ tables define $K$ clouds of points (samples) in $K$ Euclidean
-  spaces. These points are equally weighted in all the clouds. In each
-  space, we look for a normed vector (axis) on which the cloud of points
-  is projected;
+- start from $`K`$ tables with the same rows;
+- $`K`$ tables define $`K`$ clouds of points (samples) in $`K`$
+  Euclidean spaces. These points are equally weighted in all the clouds.
+  In each space, we look for a normed vector (axis) on which the cloud
+  of points is projected;
 - a unit variance reference code is defined;
 - axes and reference code optimise the weighted sum of squared
   covariances between the reference code and the coordinates of each
@@ -833,8 +861,8 @@ The successive steps of MCOA can be summed up as follows:
 
 ![](Fig-KClouds2.png)
 
-$K$ tables can be seen as $K$ clouds of samples in different variable
-spaces (MCOA point of view).
+$`K`$ tables can be seen as $`K`$ clouds of samples in different
+variable spaces (MCOA point of view).
 
 MCOA is therefore, axis by axis, the inertia analysis of each table with
 matched coordinates using synthesis variables (Chessel 1996). The first
@@ -845,6 +873,7 @@ the optimality of the variables representation is lost.
 In **ade4**, MCOA is computed using the `mcoa` function:
 
 ``` r
+
 mcoa1 <- mcoa(kta1, scannf = FALSE, nf = 2)
 ```
 
@@ -852,6 +881,7 @@ The plot of MCOA is nearly identical to the plot of MFA, except for an
 inversion of the second axis.
 
 ``` r
+
 plot(mcoa1)
 ```
 
@@ -862,10 +892,11 @@ set.
 
 The `kplot` of MCOA compares the projection of the cloud of points in
 each space with the synthetic typology (called `Reference` here). This
-strategy can be very useful to link a faunistic $K$-table to an
+strategy can be very useful to link a faunistic $`K`$-table to an
 environmental variables table (Concordance Analysis).
 
 ``` r
+
 kplot(mcoa1)
 ```
 
@@ -875,15 +906,15 @@ kplot(mcoa1)
 
 ## Conclusion
 
-The $K$-table data analysis methods that have been broached in this
+The $`K`$-table data analysis methods that have been broached in this
 chapter belong to three families: STATIS, MFA and MCOA. When all the
-tables of the $K$-table have the same individuals and the same
+tables of the $`K`$-table have the same individuals and the same
 variables, the “STATIS on tables” strategy can be used, with for example
 the PTA and Foucart COA methods. When the tables have only one dimension
 in common, then the STATIS on WD (same individuals) and STATIS on VQ
 (same variables) can be used.
 
-When the $K$-table have the same individuals, MFA provides a point of
+When the $`K`$-table have the same individuals, MFA provides a point of
 view oriented to the interpretation of the relationships between the
 variables, with many possible generalisations.
 
@@ -891,26 +922,26 @@ Lastly, MCOA is a generalisation of Coinertia Analysis. In this example
 of application, it was used to analyse a -table including ten faunistic
 tables and an environmental table. However, in this context, Concordance
 Analysis (Lafosse 1997, Bady 2004), a generalisation of MCOA to the
-analysis of $K + 1$ tables, could be preferred as it considers
+analysis of $`K+1`$ tables, could be preferred as it considers
 explicitly the environmental table as a reference table to ordinate the
-$K$ faunistic tables. Unfortunately, this method is not yet implemented
-in **ade4**.
+$`K`$ faunistic tables. Unfortunately, this method is not yet
+implemented in **ade4**.
 
-Two other $K + 1$ methods are available in **ade4**: Multiblock Partial
+Two other $`K+1`$ methods are available in **ade4**: Multiblock Partial
 Least Square (PLS) and Multiblock PCAIV. These two regression-based
-methods are able to analyse the effect of $K$ explanatory tables on a
+methods are able to analyse the effect of $`K`$ explanatory tables on a
 response table. They are implemented in the `mbpls` and `mbpcaiv`
 functions (Dray 2019).
 
-Tha last Figure shows the main $K$-table data analysis methods available
-in the **ade4** package. The `ktab` class allows to handle all these
-methods in the same way and using the same utility functions. The same
-$K$-table object can thus be analysed using STATIS, MFA and MCOA and the
-results of the three methods can be compared easily.
+Tha last Figure shows the main $`K`$-table data analysis methods
+available in the **ade4** package. The `ktab` class allows to handle all
+these methods in the same way and using the same utility functions. The
+same $`K`$-table object can thus be analysed using STATIS, MFA and MCOA
+and the results of the three methods can be compared easily.
 
 ![](KtabConcl.png)
 
-The main $K$-table data analysis methods available in the **ade4**
+The main $`K`$-table data analysis methods available in the **ade4**
 package.
 
 Two methods are particularly simple and easy to use:
@@ -921,7 +952,7 @@ Two methods are particularly simple and easy to use:
   different sets of variables.
 
 The use of the RV coefficient is fundamental for coupling two tables.
-Its generalisation to the simultaneous analysis of $K$ tables is the
+Its generalisation to the simultaneous analysis of $`K`$ tables is the
 basis of the methods that have been described in this chapter. The
-analysis of $K$*pairs of tables* (see vignette “Analysing Changes in
+analysis of $`K`$*pairs of tables* (see vignette “Analysing Changes in
 Co-structures”) is also based of this concept.

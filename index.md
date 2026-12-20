@@ -31,7 +31,7 @@ A book in the *Springer Series in Statistics* collection,
 ade4”**](http://adeverse.github.io/ade4/articles/book.md) presents the
 package. The examples and the graphs in this book can be [**reproduced
 online
-here**](https://lbbe-shiny.univ-lyon1.fr/Reproducible_Research/Book/).
+here**](https://connect.posit.cloud/jeanthioulouse/content/01a29418-6bf7-68e4-14f4-0d68494f9605).
 
 The **ade4shiny** dashboard allows you to use the basic functions of the
 **ade4** package online, directly in your browser: no need to install

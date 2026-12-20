@@ -10,7 +10,7 @@
 
 **ade4** is a package for the [**R** software](https://www.r-project.org) since 2002. It contains functions for exploratory multivariate data analysis and graphical display, many numerical data sets and bibliographic references. Simple one-table methods are described in [Chessel et al. (2004)](http://pbil.univ-lyon1.fr/JTHome/ref/ade4-Rnews.pdf). Two-table and K-table methods are described in [Dray et al. (2007)](http://pbil.univ-lyon1.fr/ade4/article/rnews2/rnews2.pdf). The theory of the duality diagram and its implementation in ade4 are discussed in [Dray et Dufour (2007)](http://pbil.univ-lyon1.fr/ade4/article/jss/jss.pdf).
 
-A book in the *Springer Series in Statistics* collection, [**"Multivariate Analysis of Ecological Data with ade4"**](http://adeverse.github.io/ade4/articles/book.html) presents the package. The examples and the graphs in this book can be [**reproduced online here**](https://connect.posit.cloud/jeanthioulouse/content/01a29418-6bf7-68e4-14f4-0d68494f9605).
+A book in the *Springer Series in Statistics* collection, [**"Multivariate Analysis of Ecological Data with ade4"**](http://adeverse.github.io/ade4/articles/book.html) presents the package. The examples and the graphs in this book can be [**reproduced online here**]([https://connect.posit.cloud/jeanthioulouse/content/01a29418-6bf7-68e4-14f4-0d68494f9605](https://jeanthioulouse-book.share.connect.posit.cloud/Book.Rmd)).
 
 The **ade4shiny** dashboard allows you to use the basic functions of the **ade4** package online, directly in your browser: no need to install **R** and the necessary packages on your computer. [**ade4shiny**](https://lbbe-shiny.univ-lyon1.fr/ade4shiny/)
 

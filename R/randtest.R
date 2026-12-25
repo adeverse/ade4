@@ -20,8 +20,9 @@
       res$pvalue <- (sum(sim <= obs) + 1)/(length(sim) + 1)
     }
     else if(res$alter=="two-sided") {
-      sim0 <- abs(sim-mean(sim))
-      obs0 <- abs(obs-mean(sim))
+      centre <- mean(c(obs, sim))
+      sim0 <- abs(sim-centre)
+      obs0 <- abs(obs-centre)
       res$pvalue <- (sum(sim0 >= obs0) + 1)/(length(sim) +1)
     }
     

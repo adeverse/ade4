@@ -1,5 +1,9 @@
 # Latest ade4 news
 
+# ade4 v1.7-24
+
+* Two-sided p-values from `as.randtest()` and `as.krandtest()` now estimate the null centre from the observed statistic and the simulations together (#49).
+
 # ade4 v1.7-23 (Feb 14, 2024)
 
 # ade4 v1.7-22 (Feb 6, 2023)

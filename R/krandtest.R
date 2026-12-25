@@ -45,8 +45,9 @@
       res$pvalue[i] <- (sum(vec.sim <= obs[i]) + 1)/(res$rep[i] + 1)
     }
     else if(res$alter[i]=="two-sided") {
-      sim0 <- abs(vec.sim - mean(vec.sim))
-      obs0 <- abs(obs[i] - mean(vec.sim))
+      centre <- mean(c(obs[i], vec.sim))
+      sim0 <- abs(vec.sim - centre)
+      obs0 <- abs(obs[i] - centre)
       res$pvalue[i] <- (sum(sim0 >= obs0) + 1) / (res$rep[i] +1)
     }
   }

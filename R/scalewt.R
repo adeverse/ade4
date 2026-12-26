@@ -25,6 +25,20 @@ covwt <- function(x, wt, na.rm = FALSE) {
   return(res)
 }
 
+.rmswt <- function(x, w, centered) {
+    keep <- w != 0
+    x <- x[keep]
+    w <- w[keep]
+    ## A constant column may have a small residual after subtracting its mean.
+    if (centered && all(x == x[1L]))
+        return(0)
+    ## Scale before squaring to avoid underflow or overflow after a unit change.
+    m <- max(abs(x))
+    if (m == 0)
+        return(0)
+    m * sqrt(sum(w * (x / m)^2) / sum(w))
+}
+
 scalewt <- function (df, wt = rep(1/nrow(df), nrow(df)), center = TRUE, scale = TRUE) {
     df <- as.matrix(df)
     mean.df <- FALSE
@@ -35,14 +49,12 @@ scalewt <- function (df, wt = rep(1/nrow(df), nrow(df)), center = TRUE, scale = 
     
     var.df <- FALSE
     if(scale){
-        f <- function(x, w) sum(w * x^2) / sum(w)  
-        var.df <- apply(df, 2, f, w = wt)
-        temp <- var.df < 1e-14
+        var.df <- apply(df, 2, .rmswt, w = wt, centered = center)
+        temp <- var.df == 0
         if (any(temp)) {
             warning("Variables with null variance not standardized.")
             var.df[temp] <- 1
         }
-        var.df <- sqrt(var.df)
         df <- sweep(df, 2, var.df, "/")
     }
     

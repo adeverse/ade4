@@ -278,17 +278,7 @@ res$tabD2 <- as.krandtest(obs = res$tabD2[1, ], sim = res$tabD2[-1, , drop = FAL
 
 
 if(p.adjust.D == "levels"){
-  ## adjustment only between levels of a factor (corresponds to the original paper of Legendre et al. 1997)
-  for (i in 1:nrowG){
-    for (j in 1:ncolG){
-      idx.varR <- which(res$assignR == j)
-      idx.varQ <- which(res$assignQ == i)
-      idx.vars <- ncolG * (idx.varQ - 1) + idx.varR
-      res$tabD$adj.pvalue[idx.vars] <- stats::p.adjust(res$tabD$pvalue[idx.vars], method = p.adjust.method.D)
-      res$tabD2$adj.pvalue[idx.vars] <- stats::p.adjust(res$tabD2$pvalue[idx.vars], method = p.adjust.method.D)
-    }
-  }
-  res$tabD$adj.method <- res$tabD2$adj.method <- paste(p.adjust.method.D, "by levels")
+  res <- .adjust.4thcorner.levels(res, p.adjust.method.D)
 }
 
 provinames <- apply(expand.grid(res$varnames.R, res$varnames.Q), 1, paste, collapse=" / ")

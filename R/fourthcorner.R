@@ -261,17 +261,7 @@
 
 
   if(p.adjust.D == "levels"){
-    ## adjustment only between levels of a factor (corresponds to the original paper of Legendre et al. 1997)
-    for (i in 1:nvarQ){
-      for (j in 1:nvarR){
-        idx.varR <- which(res$assignR == j)
-        idx.varQ <- which(res$assignQ == i)
-        idx.vars <- nvarR * (idx.varQ - 1) + idx.varR
-        res$tabD$adj.pvalue[idx.vars] <- stats::p.adjust(res$tabD$pvalue[idx.vars], method = p.adjust.method.D)
-        res$tabD2$adj.pvalue[idx.vars] <- stats::p.adjust(res$tabD2$pvalue[idx.vars], method = p.adjust.method.D)
-      }
-    }
-    res$tabD$adj.method <- res$tabD2$adj.method <- paste(p.adjust.method.D, "by levels")
+    res <- .adjust.4thcorner.levels(res, p.adjust.method.D)
   }
   
   

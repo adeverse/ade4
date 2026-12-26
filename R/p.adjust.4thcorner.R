@@ -20,21 +20,22 @@ p.adjust.4thcorner <- function(x, p.adjust.method.G = p.adjust.methods, p.adjust
     }
     
     if(p.adjust.D == "levels"){
-      ## adjustment only between levels of a factor (corresponds to the original paper of Legendre et al. 1997)
-      for (i in 1:length(x$varnames.Q)){
-        for (j in 1:length(x$varnames.R)){
-          idx.varR <- which(x$assignR == j)
-          idx.varQ <- which(x$assignQ == i)
-          idx.vars <- length(x$varnames.R) * (idx.varQ - 1) + idx.varR
-          x$tabD$adj.pvalue[idx.vars] <- stats::p.adjust(x$tabD$pvalue[idx.vars], method = p.adjust.method.D)
-          x$tabD2$adj.pvalue[idx.vars] <- stats::p.adjust(x$tabD2$pvalue[idx.vars], method = p.adjust.method.D)
-        }
-      }
-      x$tabD$adj.method <- x$tabD2$adj.method <- paste(p.adjust.method.D, "by levels")
+      x <- .adjust.4thcorner.levels(x, p.adjust.method.D)
     }
     
   }
 
   return(x)
 
+}
+
+## Adjust within each pair of variables (Legendre et al. 1997).
+.adjust.4thcorner.levels <- function(x, method){
+  ## Match the order of the expanded R and Q columns in tabD and tabD2.
+  groups <- expand.grid(R = x$assignR, Q = x$assignQ)
+  adjust <- function(p) stats::p.adjust(p, method = method)
+  x$tabD$adj.pvalue <- stats::ave(x$tabD$pvalue, groups$R, groups$Q, FUN = adjust)
+  x$tabD2$adj.pvalue <- stats::ave(x$tabD2$pvalue, groups$R, groups$Q, FUN = adjust)
+  x$tabD$adj.method <- x$tabD2$adj.method <- paste(method, "by levels")
+  x
 }

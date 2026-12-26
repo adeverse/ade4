@@ -6,7 +6,7 @@
     if (any(is.na(df))) 
         stop("na entries in table")
     f1 <- function(v) sum(v * row.w)/sum(row.w)
-    f2 <- function(v) sqrt(sum(v * v * row.w)/sum(row.w))
+    centered <- isTRUE(center)
     if (is.logical(center)) {
         if (center) {
             center <- apply(df, 2, f1)
@@ -18,8 +18,8 @@
         df <- sweep(df, 2, center)
     else stop("Non convenient selection for center")
     if (scale) {
-        norm <- apply(df, 2, f2)
-        norm[norm < 1e-08] <- 1
+        norm <- apply(df, 2, .rmswt, w = row.w, centered = centered)
+        norm[norm == 0] <- 1
         df <- sweep(df, 2, norm, "/")
     }
     else norm <- rep(1, nc)
